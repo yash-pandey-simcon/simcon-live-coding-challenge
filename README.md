@@ -1,6 +1,6 @@
 # SIMCON Live Coding Challenge
 
-Welcome to the SIMCON Frontend/CMS Developer live coding challenge! This repository contains a pre-built React marketing website with intentional issues for you to fix and improve.
+Welcome to the SIMCON Frontend/CMS Developer live coding challenge! You're working in an online coding environment with a pre-built React marketing website that has intentional issues for you to fix and improve.
 
 ## Overview
 
@@ -13,39 +13,24 @@ You'll be working on a marketing website for SIMCON, a fictional CMS platform. T
 
 ---
 
-## Prerequisites
+## Getting Started
 
-Before starting, make sure you have:
+### Your Environment is Ready!
 
-- **Node.js 18+** installed
-- **npm** package manager
-- **React Developer Tools** browser extension (strongly recommended)
-- A code editor (VS Code recommended)
-- Basic familiarity with React, TypeScript, and debugging tools
+You're in an online coding environment (StackBlitz/CodeSandbox) with everything pre-configured:
+- ✅ Dependencies already installed
+- ✅ Development server running
+- ✅ Live preview available
+- ✅ Browser DevTools accessible
 
----
+### First Steps
 
-## Setup Instructions
+1. **View the Preview** - Check the preview pane to see the running application
+2. **Explore the Code** - Familiarize yourself with the project structure
+3. **Open Browser DevTools** - Right-click the preview → Inspect to access React DevTools
+4. **Read the Documentation** - Check `docs/TASKS.md` for detailed task descriptions
 
-### 1. Install Dependencies
-
-```bash
-npm install
-```
-
-### 2. Start Development Server
-
-```bash
-npm run dev
-```
-
-The app will be available at `http://localhost:5173`
-
-### 3. Verify Setup
-
-- Open the app in your browser
-- You should see a marketing website with multiple sections
-- Open React DevTools to prepare for debugging
+> **Note:** The app auto-reloads when you make changes. No need to manually refresh!
 
 ---
 
@@ -168,19 +153,23 @@ npm run preview
 
 ## Common Issues & Troubleshooting
 
-### Port Already in Use
-```bash
-# Kill the process using port 5173
-lsof -ti:5173 | xargs kill -9
-```
+### Preview Not Loading
+- Check if the dev server is running in the terminal pane
+- Try clicking the "Restart Server" button in the environment
+- Hard refresh the preview (Cmd/Ctrl + Shift + R)
 
 ### TypeScript Errors
 - Most are intentional! They reveal the issues you need to fix
 - Use `// @ts-ignore` sparingly and only when truly necessary
 
-### React DevTools Not Showing
-- Make sure you have the React DevTools extension installed
-- Refresh the page after opening DevTools
+### React DevTools
+- Right-click on the preview pane → "Inspect" to open DevTools
+- Go to the "Components" tab to see React component tree
+- Use the "Profiler" tab to debug performance issues
+
+### Can't Find a File?
+- Use Cmd/Ctrl + P to quickly search and open files
+- Check the project structure section below for file locations
 
 ---
 

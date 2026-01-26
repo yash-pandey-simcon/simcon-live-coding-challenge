@@ -23,42 +23,47 @@ Thank you for your interest in the Frontend/CMS Developer role at SIMCON! We're 
 
 You'll be working with a React + TypeScript codebase that has intentional issues for you to debug and improve. This simulates real work you'd do on the job:
 
-- **Phase 1 (45-50 min):** Identify and fix 2-3 critical issues
-  - Performance problems (form re-renders)
-  - Core Web Vitals issues (CLS)
-  - CMS architecture patterns
-  - Accessibility concerns
+- **Phase 1 (45-50 min):** Explore the codebase, identify issues, and fix 2-3 critical problems
+  - You'll need to debug and improve existing code
+  - Issues may relate to performance, web standards, architecture, or best practices
+  - Use your debugging skills and React knowledge to identify root causes
 
-- **Phase 2 (30-35 min):** Implement one feature of your choice
-  - Conditional section rendering
-  - New configurable component
-  - Dynamic form builder
+- **Phase 2 (30-35 min):** Implement one feature from a set of options
+  - You'll choose from multiple feature options based on your interests
+  - Focus on building something that demonstrates CMS/content management thinking
+  - Features will be data-driven and configuration-focused
 
 - **Phase 3 (5-10 min):** Discussion about your approach and decisions
+  - Walk through your solutions
+  - Discuss trade-offs and alternative approaches
 
 ## Technical Setup
 
-**Before the interview, please:**
+**Good news - minimal setup required!**
 
-1. **Install Required Software:**
-   - Node.js 18+ and npm
-   - A code editor (VS Code recommended)
-   - React Developer Tools browser extension
+You'll receive a link to an online coding environment (StackBlitz or CodeSandbox) that's already configured with:
+- ✅ All dependencies installed
+- ✅ Development server running
+- ✅ Live preview available
+- ✅ No local setup needed
 
-2. **Clone the Repository:**
-   ```bash
-   git clone [REPOSITORY_URL]
-   cd simcon-live-coding-challenge-frontend
-   npm install
-   npm run dev
-   ```
+**Before the interview:**
 
-3. **Verify Setup:**
-   - The app should run at `http://localhost:5173`
-   - You should see a marketing website with multiple sections
-   - Open React DevTools to confirm it's working
+1. **Test the Link:**
+   - We'll send you the coding environment link 24 hours before
+   - Click the link to verify it loads
+   - You should see code on the left and a preview on the right
+   - Familiarize yourself with the environment (where files are, how to open DevTools, etc.)
 
-**Important:** Please complete this setup **before** the interview. We want to maximize your coding time, not troubleshooting time!
+2. **Browser Requirements:**
+   - Use Chrome, Edge, or Firefox (latest version recommended)
+   - Make sure pop-ups are not blocked for the coding platform
+   - Have a stable internet connection
+
+3. **Optional - Install Browser Extension:**
+   - React Developer Tools (helpful for debugging, but not required)
+
+**Important:** Test the link when you receive it! If you have any issues accessing it, let us know immediately so we can resolve them before the interview.
 
 ## Technology Stack
 
@@ -138,8 +143,42 @@ SIMCON
 
 ## Internal Notes (Do not include in candidate email)
 
-- Repository URL should be sent separately or include access instructions
-- Consider sending this email 3-5 days before the interview to give adequate prep time
-- Follow up 24 hours before to confirm they've completed setup
-- Have the INTERVIEWER_GUIDE.md ready for the interview
-- Ensure the interviewer has reviewed the challenge and is familiar with all issues and solutions
+### For HR/Recruiting:
+- Send this email 3-5 days before the interview
+- Send the StackBlitz/CodeSandbox link 24 hours before (see preparation steps below)
+- Follow up to confirm they've tested the link
+- Provide interviewer's contact info in case of technical issues
+
+### Preparing the Coding Environment:
+1. **Push base repo to GitHub** (already done)
+2. **Import to StackBlitz:**
+   - Go to stackblitz.com
+   - Click "Import from GitHub"
+   - Enter repository URL
+   - Verify it loads and runs correctly
+   - Click "Share" → Copy the editable link
+
+3. **OR Import to CodeSandbox:**
+   - Go to codesandbox.io
+   - Click "Create" → "Import from GitHub"
+   - Enter repository URL
+   - Verify it loads and runs correctly
+   - Click "Share" → Copy the editor link
+
+4. **For each candidate:**
+   - Create a fork/copy of the base template
+   - This gives each candidate their own isolated environment
+   - Share the unique link with them
+   - You (interviewer) can join the same session to observe/collaborate
+
+### During the Interview:
+- Have the INTERVIEWER_GUIDE.md open for reference
+- Join the candidate's coding session (both can edit simultaneously)
+- Use the built-in chat or video call for communication
+- Take notes on their approach and problem-solving
+
+### Platform Recommendations:
+- **StackBlitz:** Great for React, faster startup, WebContainer technology
+- **CodeSandbox:** More features, better collaboration tools, GitHub integration
+
+Both work excellently for this challenge!
