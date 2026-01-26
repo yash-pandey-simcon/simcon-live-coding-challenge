@@ -1,0 +1,120 @@
+.contact {
+  padding: 80px 2rem;
+  background: white;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.sectionTitle {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #1e293b;
+  margin: 0 0 1rem 0;
+}
+
+.sectionSubtitle {
+  text-align: center;
+  font-size: 1.125rem;
+  color: #64748b;
+  margin: 0 0 3rem 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.input,
+.textarea {
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 0.875rem;
+}
+
+.submitButton {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.submitButton:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.successMessage {
+  text-align: center;
+  padding: 3rem;
+  background: #f0fdf4;
+  border-radius: 1rem;
+  border: 2px solid #22c55e;
+}
+
+.successMessage h3 {
+  color: #15803d;
+  margin: 0 0 0.5rem 0;
+}
+
+.successMessage p {
+  color: #166534;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .contact {
+    padding: 40px 1rem;
+  }
+
+  .sectionTitle {
+    font-size: 2rem;
+  }
+}
