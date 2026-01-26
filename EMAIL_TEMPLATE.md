@@ -1,6 +1,8 @@
 # Email Template for Candidate Preparation
 
-Use this template when inviting candidates to the live coding challenge.
+Use this template when inviting candidates to the live coding challenge. Send this email 3-5 days before the interview to give them time to prepare.
+
+> **For interviewer setup instructions, see [ONLINE_SETUP.md](ONLINE_SETUP.md)**
 
 ---
 
@@ -41,7 +43,7 @@ You'll be working with a React + TypeScript codebase that has intentional issues
 
 **Good news - minimal setup required!**
 
-You'll receive a link to an online coding environment (StackBlitz or CodeSandbox) that's already configured with:
+During the interview, you'll work in an online coding environment (StackBlitz or CodeSandbox) that's already configured with:
 - ✅ All dependencies installed
 - ✅ Development server running
 - ✅ Live preview available
@@ -49,21 +51,19 @@ You'll receive a link to an online coding environment (StackBlitz or CodeSandbox
 
 **Before the interview:**
 
-1. **Test the Link:**
-   - We'll send you the coding environment link 24 hours before
-   - Click the link to verify it loads
-   - You should see code on the left and a preview on the right
-   - Familiarize yourself with the environment (where files are, how to open DevTools, etc.)
-
-2. **Browser Requirements:**
+1. **Browser Requirements:**
    - Use Chrome, Edge, or Firefox (latest version recommended)
-   - Make sure pop-ups are not blocked for the coding platform
+   - Make sure pop-ups are not blocked
    - Have a stable internet connection
 
-3. **Optional - Install Browser Extension:**
+2. **Optional - Install Browser Extension:**
    - React Developer Tools (helpful for debugging, but not required)
+   - You can install it from your browser's extension store
 
-**Important:** Test the link when you receive it! If you have any issues accessing it, let us know immediately so we can resolve them before the interview.
+**On the day:**
+- We'll provide the coding environment link when you join the meeting
+- You'll have a few minutes to familiarize yourself with the environment before starting
+- The interviewer will be there to help if you have any technical issues
 
 ## Technology Stack
 
@@ -138,47 +138,3 @@ Best of luck!
 [Your Name]
 [Your Title]
 SIMCON
-
----
-
-## Internal Notes (Do not include in candidate email)
-
-### For HR/Recruiting:
-- Send this email 3-5 days before the interview
-- Send the StackBlitz/CodeSandbox link 24 hours before (see preparation steps below)
-- Follow up to confirm they've tested the link
-- Provide interviewer's contact info in case of technical issues
-
-### Preparing the Coding Environment:
-1. **Push base repo to GitHub** (already done)
-2. **Import to StackBlitz:**
-   - Go to stackblitz.com
-   - Click "Import from GitHub"
-   - Enter repository URL
-   - Verify it loads and runs correctly
-   - Click "Share" → Copy the editable link
-
-3. **OR Import to CodeSandbox:**
-   - Go to codesandbox.io
-   - Click "Create" → "Import from GitHub"
-   - Enter repository URL
-   - Verify it loads and runs correctly
-   - Click "Share" → Copy the editor link
-
-4. **For each candidate:**
-   - Create a fork/copy of the base template
-   - This gives each candidate their own isolated environment
-   - Share the unique link with them
-   - You (interviewer) can join the same session to observe/collaborate
-
-### During the Interview:
-- Have the INTERVIEWER_GUIDE.md open for reference
-- Join the candidate's coding session (both can edit simultaneously)
-- Use the built-in chat or video call for communication
-- Take notes on their approach and problem-solving
-
-### Platform Recommendations:
-- **StackBlitz:** Great for React, faster startup, WebContainer technology
-- **CodeSandbox:** More features, better collaboration tools, GitHub integration
-
-Both work excellently for this challenge!
