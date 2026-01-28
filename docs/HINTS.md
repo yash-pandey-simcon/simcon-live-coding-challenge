@@ -1,324 +1,166 @@
 # Hints for Common Issues
 
-This file contains tiered hints for each issue. Try to solve problems on your own first, but don't hesitate to use hints if you're stuck. Hints progress from subtle guidance to more specific direction.
+This file contains hints to help guide your debugging process. Try to solve problems on your own first, but use these hints if you get stuck.
+
+**Philosophy:** These hints teach you *how to think* about problems, not what the answer is. If you need more specific guidance, ask your interviewer.
 
 ---
 
 ## Issue #1: Performance - Form Input Lag
 
-### Tier 1: Observational Question
-- What behavior are you trying to change?
-- Which components re-render when you type in the form?
-- What data is being updated on each keystroke?
+### Tier 1: What to Observe
+- What behavior feels wrong?
+- Which parts of the page seem to update when you type?
+- Is the lag consistent or intermittent?
 
-### Tier 2: Diagnostic Tool
-- Have you tried React DevTools Profiler?
+### Tier 2: How to Investigate
+- Open React DevTools Profiler
 - Record a session while typing in the form
-- Look at which components re-render and why
-
-### Tier 3: Architectural Hint
-- Does the entire page need to know about form state?
-- Where is form state currently stored?
-- What's the relationship between PageContext and the ContactForm?
-
-### Tier 4: Specific Guidance
-- Form state is currently in PageContext, which causes all consumers to re-render
-- Solution options:
-  1. Move form state to local component state
-  2. Create a separate FormContext
-  3. Use useReducer with local state
-- The simplest fix: keep form state in ContactForm component only
+- Look at which components re-render and how often
+- Check the flamegraph for expensive operations
 
 ---
 
-## Issue #2: Cumulative Layout Shift (CLS)
+## Issue #2: Visual Layout Issues
 
-### Tier 1: Observational Question
-- When do you see the content "jump"?
-- Which elements are causing the shift?
-- What happens when images load?
+### Tier 1: What to Observe
+- Scroll through the entire page slowly
+- Do all sections feel visually balanced?
+- Are there any elements that look squished or stretched?
+- How do images appear as they load?
 
-### Tier 2: Diagnostic Tool
-- Try throttling your network in DevTools (Fast 3G)
-- Watch the page load carefully
-- Inspect the img elements - what attributes are present/missing?
-
-### Tier 3: Architectural Hint
-- Images without dimensions cause the browser to reflow the layout when they load
-- The browser needs to know how much space to reserve
-- Look at the Hero and Features component image elements
-
-### Tier 4: Specific Guidance
-- Images are missing width/height attributes
-- Solutions (pick one):
-  1. Add `width` and `height` attributes to `<img>` tags
-  2. Use `aspect-ratio` CSS property on the image
-  3. Use the padding-top percentage trick for responsive aspect ratios
-- Example: `<img src="..." alt="..." width={1920} height={1080} />`
-- Or CSS: `.heroImage { width: 100%; aspect-ratio: 16 / 9; }`
+### Tier 2: How to Investigate
+- Use DevTools to throttle your network (Fast 3G)
+- Watch the page load in slow motion
+- Inspect elements - what CSS properties are applied?
+- Check for fixed dimensions vs. responsive units
 
 ---
 
 ## Issue #3: Content Architecture
 
-### Tier 1: Observational Question
-- How does App.tsx determine which sections to render?
-- Where is the section data stored?
-- How would an editor change the section order without code?
+### Tier 1: What to Observe
+- How does the app decide which sections to show?
+- Where is section data stored?
+- If a marketer wanted to reorder sections, what would they need to change?
 
-### Tier 2: Diagnostic Tool
-- Look at `App.tsx` - how are components rendered?
-- Look at `pageContent.json` - what data is available?
-- Notice the `order` field in each section?
-
-### Tier 3: Architectural Hint
-- Components are hardcoded in App.tsx
-- pageContent.json has section order data but it's not being used
-- You need to map section types (strings) to React components
-- Pattern: Component Registry or Component Mapping
-
-### Tier 4: Specific Guidance
-Create a mapping object:
-```typescript
-const SECTION_COMPONENTS = {
-  header: Header,
-  hero: Hero,
-  features: Features,
-  // etc.
-}
-```
-
-Then in App.tsx:
-1. Import/load pageContent.json
-2. Sort sections by order
-3. Filter enabled sections
-4. Map over sections and render dynamically:
-```typescript
-{sections.map((section) => {
-  const Component = SECTION_COMPONENTS[section.type]
-  if (!Component) return null
-  return <Component key={section.id} {...section.content} />
-})}
-```
+### Tier 2: How to Investigate
+- Open `App.tsx` - how are components rendered?
+- Open `pageContent.json` - what data is available?
+- Are there any fields in the JSON that seem unused?
 
 ---
 
 ## Issue #4: Accessibility
 
-### Tier 1: Observational Question
-- Try navigating the form with only your keyboard (Tab key)
-- Can you tell which field is focused?
-- Try using a screen reader - what does it announce?
-- Are labels properly connected to inputs?
+### Tier 1: What to Observe
+- Navigate the entire page using only the Tab key
+- Can you always see which element is focused?
+- Click on form labels - what happens?
+- Try increasing your browser's text zoom to 200%
 
-### Tier 2: Diagnostic Tool
-- Inspect the form elements in DevTools
-- Check if inputs have associated labels
-- Look for `htmlFor` on labels and `id` on inputs
-- Do they match?
-
-### Tier 3: Architectural Hint
-- Labels need `htmlFor` attribute that matches input `id`
-- Each form field needs a unique ID
-- Consider adding ARIA attributes for better screen reader support
-- Button should have explicit `type="submit"`
-
-### Tier 4: Specific Guidance
-For each input:
-```tsx
-<label htmlFor="name-input">Name</label>
-<input
-  id="name-input"
-  type="text"
-  value={formData.name}
-  onChange={handleChange}
-  aria-required="true"
-  aria-invalid={!!errors.name}
-/>
-{errors.name && (
-  <span id="name-error" role="alert">
-    {errors.name}
-  </span>
-)}
-```
-
-Also add to input if there's an error:
-```tsx
-aria-describedby={errors.name ? "name-error" : undefined}
-```
+### Tier 2: How to Investigate
+- Use DevTools to inspect form elements
+- Check for `htmlFor` on labels and matching `id` on inputs
+- Look for `outline: none` in CSS (a common anti-pattern)
+- Check color contrast ratios
 
 ---
 
-## Feature: Conditional Section Rendering
+## Issue #5: Data Fetching & Search
 
-### Tier 1: Design Question
-- How would you represent conditions in JSON?
-- Where would condition evaluation logic live?
-- What are valid true/false conditions?
+### Tier 1: What to Observe
+- When you type in a search field, watch the network tab
+- Type quickly, then stop - what happens?
+- Type something, then immediately clear it - is the result correct?
 
-### Tier 2: Implementation Hint
-- Add a `showWhen` field to section config
-- Check the condition before rendering
-- Start simple: `showWhen: { featureFlag: "premium" }`
-
-### Tier 3: Specific Guidance
-```typescript
-// In section config
-{
-  "type": "pricing",
-  "showWhen": { "userType": "free" }  // only show for free users
-}
-
-// In component
-const shouldShow = (section) => {
-  if (!section.showWhen) return true
-  // Evaluate condition - you can simulate with constants for demo
-  const context = { userType: "free" } // hardcoded for demo
-  return Object.entries(section.showWhen).every(
-    ([key, value]) => context[key] === value
-  )
-}
-```
+### Tier 2: How to Investigate
+- Add console.log statements to see when API calls fire
+- Check for cleanup functions in useEffect
+- Understand when effects run and re-run
 
 ---
 
-## Feature: Dynamic Stats Section
+## Issue #6: Error Handling
 
-### Tier 1: Design Question
-- What props does a Stats component need?
-- How do you map JSON data to component props?
-- Where does this fit in the component registry?
+### Tier 1: What to Observe
+- What happens when something goes wrong?
+- Does one broken piece crash the entire page?
+- Are error messages helpful to users?
 
-### Tier 2: Implementation Hint
-```typescript
-// Add to pageContent.json
-{
-  "type": "stats",
-  "content": {
-    "stats": [
-      { "value": "10k+", "label": "Happy Customers" },
-      { "value": "99.9%", "label": "Uptime" },
-      { "value": "24/7", "label": "Support" }
-    ]
-  }
-}
-```
-
-Create `Stats.tsx` component that accepts stats array prop
-
-### Tier 3: Specific Guidance
-```typescript
-// components/Stats/Stats.tsx
-interface Stat {
-  value: string
-  label: string
-}
-
-export default function Stats({ stats }: { stats: Stat[] }) {
-  return (
-    <section className={styles.stats}>
-      <div className={styles.grid}>
-        {stats.map((stat, index) => (
-          <div key={index} className={styles.stat}>
-            <div className={styles.value}>{stat.value}</div>
-            <div className={styles.label}>{stat.label}</div>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
-```
-
-Then add to component registry in App.tsx
+### Tier 2: How to Investigate
+- Check the console for errors/warnings
+- Look for try/catch blocks or error boundaries
+- Test what happens with malformed data
 
 ---
 
-## Feature: Dynamic Form Builder
+## Issue #7: Interactive Elements
 
-### Tier 1: Design Question
-- How do you render different input types dynamically?
-- How does validation work with dynamic fields?
-- Where is the form schema stored?
+### Tier 1: What to Observe
+- Click on interactive elements - do they respond as expected?
+- Does the visual state match the actual state?
+- Are loading states shown appropriately?
 
-### Tier 2: Implementation Hint
-- Field config already exists in pageContent.json under contact section
-- Read `fields` array from config
-- Map over fields to render inputs
-- Use a switch/if statement for different input types
-
-### Tier 3: Specific Guidance
-```typescript
-const renderField = (field) => {
-  switch (field.type) {
-    case 'text':
-    case 'email':
-      return (
-        <input
-          key={field.id}
-          id={field.id}
-          type={field.type}
-          placeholder={field.placeholder}
-          required={field.required}
-        />
-      )
-    case 'textarea':
-      return (
-        <textarea
-          key={field.id}
-          id={field.id}
-          placeholder={field.placeholder}
-          required={field.required}
-        />
-      )
-    default:
-      return null
-  }
-}
-
-return (
-  <form>
-    {fields.map(field => (
-      <div key={field.id}>
-        <label htmlFor={field.id}>{field.label}</label>
-        {renderField(field)}
-      </div>
-    ))}
-  </form>
-)
-```
+### Tier 2: How to Investigate
+- Use React DevTools to inspect component state
+- Check if state changes are reflected in the UI
+- Look for disconnects between state and className/styling
 
 ---
 
-## General Debugging Tips
+## Feature Challenges
 
-### When Stuck
-1. Read error messages carefully
-2. console.log the data you're working with
-3. Check types (TypeScript errors are helpful)
-4. Simplify - test one small change at a time
-5. Ask your interviewer for a hint!
+### Conditional Rendering
 
-### Common Mistakes
-- Forgetting to import components
-- Typos in property names
-- Not handling null/undefined data
-- Forgetting keys in lists
-- Not testing changes before moving on
+**Tier 1: Design Questions**
+- How would you represent "show this section only to free users" in JSON?
+- Where should the condition evaluation logic live?
+- How do you keep it simple for non-developers to configure?
 
-### Red Flags to Avoid
-- Making random changes hoping something works
-- Not understanding why a fix works
-- Skipping testing
-- Over-complicating simple problems
+**Tier 2: Architecture Considerations**
+- Look at the existing `showWhen` fields in pageContent.json
+- Check what user context data is already available
+- Think about how conditions compose (AND vs OR logic)
+
+### Nested Content Blocks
+
+**Tier 1: Design Questions**
+- How do block editors (like Notion or WordPress Gutenberg) structure content?
+- What happens when a container can hold other containers?
+- How do you render something you don't know the depth of?
+
+**Tier 2: Architecture Considerations**
+- Think about recursive patterns
+- How do you handle unknown block types gracefully?
+- What prevents infinite nesting?
 
 ---
 
-## Additional Resources
+## General Debugging Approach
+
+1. **Observe** - Interact with the app and notice what feels wrong
+2. **Hypothesize** - Form a theory about what might cause it
+3. **Investigate** - Use DevTools to gather evidence
+4. **Test** - Make a small change and verify the result
+5. **Explain** - Can you articulate why your fix works?
+
+---
+
+## When Stuck
+
+1. Read error messages carefully - they often point to the issue
+2. Simplify - test one small change at a time
+3. Talk through your thinking out loud
+4. Ask your interviewer for guidance
+
+**Remember:** We're evaluating how you approach problems, not expecting you to know everything instantly. It's completely fine to ask for help!
+
+---
+
+## Resources
 
 - React Docs: https://react.dev
 - TypeScript Handbook: https://www.typescriptlang.org/docs/
-- Web.dev CLS Guide: https://web.dev/cls/
+- Web.dev Performance Guide: https://web.dev/performance/
 - MDN ARIA: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA
-
-Remember: It's completely fine to ask for hints. We're evaluating how you work through problems, not expecting you to know everything instantly.
