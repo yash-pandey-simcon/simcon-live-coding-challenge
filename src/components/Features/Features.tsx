@@ -1,4 +1,5 @@
 import styles from './Features.module.css'
+import { usePageContext } from '../../context/PageContext'
 
 const features = [
   {
@@ -22,6 +23,9 @@ const features = [
 ]
 
 export default function Features() {
+  const { formData } = usePageContext()
+  void formData
+
   return (
     <section id="features" className={styles.features}>
       <div className={styles.container}>
@@ -31,14 +35,13 @@ export default function Features() {
         </p>
         <div className={styles.grid}>
           {features.map((feature) => (
-            <div key={feature.id} className={styles.card}>
+            <div className={styles.card}>
               <div className={styles.imageContainer}>
-                {/* PROBLEM: Images without width/height cause CLS */}
-                {/* Issue #2: Same CLS issue as Hero */}
                 <img
                   src={feature.image}
                   alt={feature.title}
                   className={styles.featureImage}
+                  loading="lazy"
                 />
               </div>
               <h3 className={styles.cardTitle}>{feature.title}</h3>

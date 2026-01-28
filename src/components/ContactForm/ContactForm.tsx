@@ -3,8 +3,6 @@ import { usePageContext } from '../../context/PageContext'
 import styles from './ContactForm.module.css'
 
 export default function ContactForm() {
-  // PROBLEM #1: Using PageContext for form state causes entire page to re-render
-  // Performance Issue: Form state should be local to this component
   const { formData, updateFormField } = usePageContext()
 
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -56,8 +54,6 @@ export default function ContactForm() {
           Have questions? We'd love to hear from you.
         </p>
         <form className={styles.form} onSubmit={handleSubmit}>
-          {/* PROBLEM #2: Accessibility - Labels not properly associated with inputs */}
-          {/* Issue #4: Missing htmlFor/id associations, placeholder-only labels */}
           <div className={styles.formGroup}>
             <label className={styles.label}>Name</label>
             <input
@@ -94,7 +90,6 @@ export default function ContactForm() {
             {errors.message && <span className={styles.error}>{errors.message}</span>}
           </div>
 
-          {/* PROBLEM #3: Button should have explicit type="submit" */}
           <button
             className={styles.submitButton}
             disabled={isSubmitting}

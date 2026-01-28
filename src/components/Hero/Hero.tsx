@@ -1,6 +1,10 @@
 import styles from './Hero.module.css'
+import { usePageContext } from '../../context/PageContext'
 
 export default function Hero() {
+  const { formData } = usePageContext()
+  void formData // Suppress unused warning - the re-render still happens!
+
   return (
     <section className={styles.hero}>
       <div className={styles.container}>
@@ -18,12 +22,11 @@ export default function Hero() {
           </div>
         </div>
         <div className={styles.imageContainer}>
-          {/* PROBLEM: Image without width/height causes CLS (Cumulative Layout Shift) */}
-          {/* Issue #2: Add width and height attributes or use aspect-ratio CSS */}
           <img
             src="/images/hero-image.jpg"
             alt="SIMCON Dashboard"
             className={styles.heroImage}
+            loading="lazy"
           />
         </div>
       </div>

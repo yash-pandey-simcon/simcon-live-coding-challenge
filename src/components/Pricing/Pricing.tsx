@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import styles from './Pricing.module.css'
+import { usePageContext } from '../../context/PageContext'
 
 const plans = [
   {
@@ -43,6 +45,12 @@ const plans = [
 ]
 
 export default function Pricing() {
+  const { formData } = usePageContext()
+  void formData
+
+  const [selectedPlan, setSelectedPlan] = useState<string>('professional')
+  void selectedPlan
+
   return (
     <section id="pricing" className={styles.pricing}>
       <div className={styles.container}>
@@ -53,6 +61,7 @@ export default function Pricing() {
             <div
               key={plan.id}
               className={`${styles.card} ${plan.popular ? styles.popular : ''}`}
+              onClick={() => setSelectedPlan(plan.id)}
             >
               {plan.popular && <div className={styles.badge}>Most Popular</div>}
               <h3 className={styles.planName}>{plan.name}</h3>
