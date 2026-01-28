@@ -42,7 +42,7 @@
     {
       "id": "features-1",
       "type": "features",
-      "order": 3,
+      "order": 5,
       "enabled": true,
       "content": {
         "title": "Everything you need to succeed",
@@ -72,8 +72,11 @@
     {
       "id": "testimonials-1",
       "type": "testimonials",
-      "order": 4,
-      "enabled": true,
+      "order": 3,
+      "enabled": false,
+      "showWhen": {
+        "region": "US"
+      },
       "content": {
         "title": "Trusted by marketing teams worldwide",
         "testimonials": [
@@ -97,8 +100,11 @@
     {
       "id": "pricing-1",
       "type": "pricing",
-      "order": 5,
+      "order": 4,
       "enabled": true,
+      "showWhen": {
+        "userType": "free"
+      },
       "content": {
         "title": "Simple, transparent pricing",
         "subtitle": "Choose the plan that fits your needs",
@@ -148,7 +154,7 @@
     {
       "id": "contact-1",
       "type": "contact",
-      "order": 6,
+      "order": 7,
       "enabled": true,
       "content": {
         "title": "Get in touch",
@@ -181,7 +187,7 @@
     {
       "id": "footer-1",
       "type": "footer",
-      "order": 7,
+      "order": 6,
       "enabled": true,
       "content": {
         "columns": [
@@ -213,6 +219,79 @@
               { "label": "Contact", "href": "#contact" },
               { "label": "Status", "href": "#status" }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "resources-1",
+      "type": "resources",
+      "order": 8,
+      "enabled": true,
+      "content": {
+        "title": "Resources",
+        "subtitle": "Helpful guides, tutorials, and documentation"
+      }
+    },
+    {
+      "id": "content-blocks-1",
+      "type": "content-blocks",
+      "order": 9,
+      "enabled": true,
+      "content": {
+        "blocks": [
+          {
+            "id": "block-1",
+            "type": "heading",
+            "content": { "text": "Our Story", "level": 2 }
+          },
+          {
+            "id": "block-2",
+            "type": "paragraph",
+            "content": { "text": "SIMCON was founded with a simple mission: make content management accessible to everyone. We believe that great marketing shouldn't require a development team." }
+          },
+          {
+            "id": "block-3",
+            "type": "columns",
+            "content": {
+              "columns": 2,
+              "children": [
+                {
+                  "id": "block-3a",
+                  "type": "paragraph",
+                  "content": { "text": "Our drag-and-drop editor empowers marketing teams to create stunning pages without writing code." }
+                },
+                {
+                  "id": "block-3b",
+                  "type": "paragraph",
+                  "content": { "text": "With real-time collaboration and version control, your team can work together seamlessly." }
+                }
+              ]
+            }
+          },
+          {
+            "id": "block-4",
+            "type": "container",
+            "content": {
+              "style": "highlight",
+              "children": [
+                {
+                  "id": "block-4a",
+                  "type": "heading",
+                  "content": { "text": "Why Choose SIMCON?", "level": 3 }
+                },
+                {
+                  "id": "block-4b",
+                  "type": "paragraph",
+                  "content": { "text": "We're not just another CMS. We're a platform built by marketers, for marketers. Every feature is designed with your workflow in mind." }
+                }
+              ]
+            }
+          },
+          {
+            "id": "block-5",
+            "type": "paragraph",
+            "content": { "text": "Join thousands of teams who have already made the switch to SIMCON." }
           }
         ]
       }
