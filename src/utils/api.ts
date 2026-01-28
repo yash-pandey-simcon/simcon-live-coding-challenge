@@ -196,7 +196,7 @@ const allResources: Resource[] = [
     title: 'Getting Started Guide',
     description: 'Learn the basics of SIMCON in 10 minutes',
     category: 'docs',
-    image: '/images/resource-docs.jpg',
+    image: 'https://picsum.photos/seed/docs1/400/300',
     url: '#',
   },
   {
@@ -204,7 +204,7 @@ const allResources: Resource[] = [
     title: 'API Documentation',
     description: 'Full API reference for developers',
     category: 'docs',
-    image: '/images/resource-api.jpg',
+    image: 'https://picsum.photos/seed/api1/400/300',
     url: '#',
   },
   {
@@ -212,7 +212,7 @@ const allResources: Resource[] = [
     title: 'Best Practices for Marketing Teams',
     description: 'Tips from experts on maximizing your CMS workflow',
     category: 'blog',
-    image: '/images/resource-blog.jpg',
+    image: 'https://picsum.photos/seed/blog1/400/300',
     url: '#',
   },
   {
@@ -220,7 +220,7 @@ const allResources: Resource[] = [
     title: 'Case Study: TechCorp',
     description: 'How TechCorp grew their content output by 10x',
     category: 'case-study',
-    image: '/images/resource-case.jpg',
+    image: 'https://picsum.photos/seed/case1/400/300',
     url: '#',
   },
   {
@@ -228,7 +228,7 @@ const allResources: Resource[] = [
     title: 'Video Tutorial: Page Builder',
     description: 'Step-by-step walkthrough of the drag-and-drop editor',
     category: 'video',
-    image: '/images/resource-video.jpg',
+    image: 'https://picsum.photos/seed/video1/400/300',
     url: '#',
   },
   {
@@ -236,7 +236,7 @@ const allResources: Resource[] = [
     title: 'Webinar: Content Strategy 2024',
     description: 'Live Q&A session with our content experts',
     category: 'video',
-    image: '/images/resource-webinar.jpg',
+    image: 'https://picsum.photos/seed/webinar1/400/300',
     url: '#',
   },
 ]
