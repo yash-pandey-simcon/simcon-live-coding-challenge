@@ -1,0 +1,44 @@
+.mobileMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 1rem 0;
+}
+
+.menuList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menuList li {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.menuList li:last-child {
+  border-bottom: none;
+}
+
+.menuList a {
+  display: block;
+  padding: 0.75rem 2rem;
+  text-decoration: none;
+  color: #1e293b;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.menuList a:hover {
+  background: #f8fafc;
+  color: #2563eb;
+}
+
+@media (min-width: 768px) {
+  .mobileMenu {
+    display: none;
+  }
+}

@@ -1,0 +1,58 @@
+.contentBlocks {
+  padding: 80px 2rem;
+  background: white;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.heading {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 1.5rem 0;
+}
+
+.paragraph {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: #475569;
+  margin: 0 0 1.5rem 0;
+}
+
+.image {
+  width: 100%;
+  border-radius: 0.5rem;
+  margin: 0 0 1.5rem 0;
+}
+
+/* Styles for columns - candidate will need these when implementing */
+.columns {
+  display: grid;
+  gap: 2rem;
+  margin: 0 0 1.5rem 0;
+}
+
+/* Container styles for different variants */
+.default {
+  padding: 1.5rem;
+  margin: 0 0 1.5rem 0;
+}
+
+.highlight {
+  padding: 2rem;
+  background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+  border-radius: 0.75rem;
+  border-left: 4px solid #3b82f6;
+  margin: 0 0 1.5rem 0;
+}
+
+.callout {
+  padding: 1.5rem;
+  background: #fefce8;
+  border-radius: 0.5rem;
+  border: 1px solid #fef08a;
+  margin: 0 0 1.5rem 0;
+}
