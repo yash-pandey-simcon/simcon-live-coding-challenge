@@ -8,12 +8,7 @@ const plans = [
     name: 'Starter',
     price: '$29',
     period: '/month',
-    features: [
-      '5 websites',
-      '10GB storage',
-      'Basic analytics',
-      'Email support',
-    ],
+    features: ['5 websites', '10GB storage', 'Basic analytics', 'Email support'],
   },
   {
     id: 'professional',
@@ -51,6 +46,7 @@ export default function Pricing() {
   const [selectedPlan, setSelectedPlan] = useState<string>('professional')
   void selectedPlan
 
+  // the
   return (
     <section id="pricing" className={styles.pricing}>
       <div className={styles.container}>
@@ -60,7 +56,7 @@ export default function Pricing() {
           {plans.map((plan) => (
             <div
               key={plan.id}
-              className={`${styles.card} ${plan.popular ? styles.popular : ''}`}
+              className={`${styles.card} ${selectedPlan === plan.id ? styles.selected : ''}  `}
               onClick={() => setSelectedPlan(plan.id)}
             >
               {plan.popular && <div className={styles.badge}>Most Popular</div>}

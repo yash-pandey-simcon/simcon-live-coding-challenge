@@ -35,7 +35,7 @@ export default function Features() {
         </p>
         <div className={styles.grid}>
           {features.map((feature) => (
-            <div className={styles.card}>
+            <div className={styles.card} key={feature.id}>
               <div className={styles.imageContainer}>
                 <img
                   src={feature.image}

@@ -1,13 +1,20 @@
 import { useState } from 'react'
-import { usePageContext } from '../../context/PageContext'
+
 import styles from './ContactForm.module.css'
+import { processFormData } from '../../utils/formProcessing'
 
 export default function ContactForm() {
-  const { formData, updateFormField } = usePageContext()
-
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
+
+  const [userDate, setUserDate] = useState({
+    name: '',
+    email: '',
+    message: '',
+  })
+
+  console.log('user', userDate)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -16,9 +23,9 @@ export default function ContactForm() {
 
     // Simple validation
     const newErrors: Record<string, string> = {}
-    if (!formData.name.trim()) newErrors.name = 'Name is required'
-    if (!formData.email.trim()) newErrors.email = 'Email is required'
-    if (!formData.message.trim()) newErrors.message = 'Message is required'
+    if (!userDate.name.trim()) newErrors.name = 'Name is required'
+    if (!userDate.email.trim()) newErrors.email = 'Email is required'
+    if (!userDate.message.trim()) newErrors.message = 'Message is required'
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors)
@@ -31,6 +38,18 @@ export default function ContactForm() {
       setIsSubmitting(false)
       setSubmitStatus('success')
     }, 1000)
+
+    try {
+      const date = await processFormData(userDate)
+      if (date) {
+        console.log('Processed form data:', date)
+      } else {
+        throw new Error('No data to process')
+      }
+    } catch (error) {
+      setSubmitStatus('error')
+      console.error(error)
+    }
   }
 
   if (submitStatus === 'success') {
@@ -50,9 +69,7 @@ export default function ContactForm() {
     <section id="contact" className={styles.contact}>
       <div className={styles.container}>
         <h2 className={styles.sectionTitle}>Get in touch</h2>
-        <p className={styles.sectionSubtitle}>
-          Have questions? We'd love to hear from you.
-        </p>
+        <p className={styles.sectionSubtitle}>Have questions? We'd love to hear from you.</p>
         <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.formGroup}>
             <label className={styles.label}>Name</label>
@@ -60,8 +77,8 @@ export default function ContactForm() {
               type="text"
               className={styles.input}
               placeholder="Your name"
-              value={formData.name}
-              onChange={(e) => updateFormField('name', e.target.value)}
+              value={userDate.name}
+              onChange={(e) => setUserDate({ ...userDate, name: e.target.value })}
             />
             {errors.name && <span className={styles.error}>{errors.name}</span>}
           </div>
@@ -72,8 +89,8 @@ export default function ContactForm() {
               type="email"
               className={styles.input}
               placeholder="your.email@example.com"
-              value={formData.email}
-              onChange={(e) => updateFormField('email', e.target.value)}
+              value={userDate.email}
+              onChange={(e) => setUserDate({ ...userDate, email: e.target.value })}
             />
             {errors.email && <span className={styles.error}>{errors.email}</span>}
           </div>
@@ -84,16 +101,13 @@ export default function ContactForm() {
               className={styles.textarea}
               placeholder="Tell us about your project..."
               rows={5}
-              value={formData.message}
-              onChange={(e) => updateFormField('message', e.target.value)}
+              value={userDate.message}
+              onChange={(e) => setUserDate({ ...userDate, message: e.target.value })}
             />
             {errors.message && <span className={styles.error}>{errors.message}</span>}
           </div>
 
-          <button
-            className={styles.submitButton}
-            disabled={isSubmitting}
-          >
+          <button className={styles.submitButton} disabled={isSubmitting}>
             {isSubmitting ? 'Sending...' : 'Send Message'}
           </button>
         </form>
